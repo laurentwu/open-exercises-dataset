@@ -23,3 +23,8 @@ jobs:
       - run: gh release create "$GITHUB_REF_NAME" "open-exercises-dataset-$GITHUB_REF_NAME.zip" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
+
+  gitee:
+    needs: release
+    uses: ./.github/workflows/gitee.yml
+    secrets: inherit
