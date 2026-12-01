@@ -5,6 +5,7 @@
 A free exercise library: what each exercise trains, what it needs, how to log it, how to do it, and an animation, in several languages.
 
 - Browse it on the website: https://laurentwu.github.io/open-exercises-dataset/
+- Fitness Agent, an AI fitness app built on this dataset: https://fitnessagent.wtyi.net/. Its Android APK is also on the [Releases](https://github.com/laurentwu/open-exercises-dataset/releases) page.
 - Data, animations and taxonomy: [CC BY 4.0](LICENSE). Tools and site code: [MIT](LICENSE-CODE).
 
 ## Use the data
@@ -20,7 +21,7 @@ The website serves ready-made JSON files:
 | `data/taxonomy.json` | Every allowed value and its label in each language |
 | `media/<id>.gif` or `media/<id>.webp` | The GIF or WebP animation for one exercise |
 
-Each release on GitHub also attaches these files as a zip.
+Each dataset release on GitHub (tags starting with `v`) also attaches these files as a zip.
 
 One exercise in `data/en.json`:
 

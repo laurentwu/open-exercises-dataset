@@ -5,6 +5,7 @@
 一个免费的健身动作库。每个动作都有练哪些肌肉、需要什么器械、怎么记录、怎么做，还有动画，支持多种语言。
 
 - 网站：https://laurentwu.github.io/open-exercises-dataset/
+- Fitness Agent 是基于本动作库的 AI 健身助手，官网：https://fitnessagent.wtyi.net/ 。安卓 APK 也可以在 [Releases](https://github.com/laurentwu/open-exercises-dataset/releases) 页面下载。
 - 数据、动画和分类采用 [CC BY 4.0](LICENSE) 授权，工具和网站代码采用 [MIT](LICENSE-CODE) 授权。
 
 ## 使用数据
@@ -20,7 +21,7 @@
 | `data/taxonomy.json` | 每个字段允许的值，以及各语言的显示名 |
 | `media/<id>.gif` 或 `media/<id>.webp` | 单个动作的 GIF 或 WebP 动画 |
 
-GitHub 上的每个 Release 也会附上这些文件的压缩包。
+GitHub 上每个数据版本的 Release（标签以 `v` 开头）也会附上这些文件的压缩包。
 
 字段说明见[英文 README](README.md#use-the-data)。要点：
 
