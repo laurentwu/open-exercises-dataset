@@ -127,7 +127,6 @@ function checkTexts(data, errors) {
 }
 
 function checkMedia(data, errors) {
-  const seen = new Set();
   for (const file of data.media) {
     const match = file.match(/^(.+)\.(gif|webp)$/);
     if (!match) {
@@ -135,8 +134,6 @@ function checkMedia(data, errors) {
       continue;
     }
     const [, id, format] = match;
-    if (seen.has(id)) errors.push(`media/${id}.gif and media/${id}.webp: only one animation is allowed per id`);
-    else seen.add(id);
     if (!data.exercises.has(id)) errors.push(`media/${file}: no exercise with this id`);
     const bytes = readFileSync(join(data.root, "media", file));
     if (format === "gif") {

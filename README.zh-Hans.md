@@ -19,7 +19,7 @@
 | `data/all.json` | 全部动作和所有语言的文字 |
 | `data/exercises/<id>.json` | 单个动作和所有语言的文字 |
 | `data/taxonomy.json` | 每个字段允许的值，以及各语言的显示名 |
-| `media/<id>.gif` 或 `media/<id>.webp` | 单个动作的 GIF 或 WebP 动画 |
+| `media/<id>.gif` 和 `media/<id>.webp` | 单个动作的动画，GIF 和 WebP 各一份 |
 
 GitHub 上每个数据版本的 Release（标签以 `v` 开头）也会附上这些文件的压缩包。
 
@@ -29,6 +29,7 @@ GitHub 上每个数据版本的 Release（标签以 `v` 开头）也会附上这
 - `equipment` 列出动作需要的全部器械，空列表表示不需要器械。
 - `metrics` 表示一组要记录什么。
 - `regions` 由主要肌群推出来。
+- `media` 按格式列出动画文件；没有动画的动作为 `null`。
 - `variantOf` 指向基础动作。
 
 ## 署名

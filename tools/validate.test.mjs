@@ -138,12 +138,10 @@ test("media rejects invalid GIF and WebP contents", () => {
   }
 });
 
-test("an exercise cannot have both a GIF and a WebP", () => {
-  const root = fixture({ media: { "push-up.gif": "GIF89a", "push-up.webp": webp } });
-  const errors = validate(root);
-  assert.equal(errors.length, 1);
-  assert.match(errors[0], /media\/push-up\.gif.*media\/push-up\.webp/);
-  assert.throws(() => build(root, join(root, "dist")), /dataset has 1 problems/);
+test("an exercise can have a GIF, a WebP or both", () => {
+  for (const media of [{ "push-up.gif": "GIF89a" }, { "push-up.webp": webp }, { "push-up.gif": "GIF89a", "push-up.webp": webp }]) {
+    assert.deepEqual(validate(fixture({ media })), []);
+  }
 });
 
 test("title case allows small words and hyphenated parts", () => {
@@ -162,11 +160,11 @@ test("the build writes per-language, full and per-exercise JSON with derived reg
   const index = build(root, out);
   assert.equal(index.count, 1);
   assert.equal(index.repository, JSON.parse(readFileSync(join(repo, "meta.json"), "utf8")).repository);
-  assert.equal(index.files.media, "media/{id}.{ext}");
+  assert.deepEqual(index.files.media, { gif: "media/{id}.gif", webp: "media/{id}.webp" });
   const zh = JSON.parse(readFileSync(join(out, "data/zh-Hans.json"), "utf8"));
   assert.deepEqual(zh.exercises[0].regions, ["chest"]);
   assert.equal(zh.exercises[0].name, "俯卧撑");
-  assert.equal(zh.exercises[0].media, "media/push-up.gif");
+  assert.deepEqual(zh.exercises[0].media, { gif: "media/push-up.gif" });
   const one = JSON.parse(readFileSync(join(out, "data/exercises/push-up.json"), "utf8"));
   assert.equal(one.text.en.name, "Push-Up");
   assert.equal(one.text["zh-Hans"].source, undefined);
@@ -175,7 +173,7 @@ test("the build writes per-language, full and per-exercise JSON with derived reg
   assert.equal(readFileSync(join(out, "media/push-up.gif"), "latin1").slice(0, 6), "GIF89a");
 });
 
-test("the build publishes mixed GIF and WebP paths and copies the media bytes", () => {
+test("the build lists every format an exercise has and copies the media bytes", () => {
   const knee = { ...pushUp, id: "knee-push-up", variantOf: "push-up" };
   const kneeEn = { ...pushUpEn, name: "Knee Push-Up", aliases: [] };
   const en = { "push-up": pushUpEn, "knee-push-up": kneeEn };
@@ -183,18 +181,20 @@ test("the build publishes mixed GIF and WebP paths and copies the media bytes", 
     "push-up": { ...pushUpZh, source: sourceHash(pushUpEn) },
     "knee-push-up": { ...pushUpZh, name: "跪姿俯卧撑", source: sourceHash(kneeEn) },
   };
-  const root = fixture({ exercises: [pushUp, knee], en, zh, media: { "push-up.webp": animatedWebp, "knee-push-up.gif": "GIF89a...." } });
+  const root = fixture({ exercises: [pushUp, knee], en, zh, media: { "push-up.webp": animatedWebp, "push-up.gif": "GIF89a.", "knee-push-up.gif": "GIF89a...." } });
   const out = join(root, "dist");
   build(root, out);
   const read = (file) => JSON.parse(readFileSync(join(out, "data", file), "utf8"));
-  assert.equal(read("index.json").files.media, "media/{id}.{ext}");
+  assert.deepEqual(read("index.json").files.media, { gif: "media/{id}.gif", webp: "media/{id}.webp" });
+  const both = { gif: "media/push-up.gif", webp: "media/push-up.webp" };
   for (const file of ["all.json", "en.json", "zh-Hans.json"]) {
     const paths = Object.fromEntries(read(file).exercises.map(({ id, media }) => [id, media]));
-    assert.deepEqual(paths, { "knee-push-up": "media/knee-push-up.gif", "push-up": "media/push-up.webp" });
+    assert.deepEqual(paths, { "knee-push-up": { gif: "media/knee-push-up.gif" }, "push-up": both });
   }
-  assert.equal(read("exercises/push-up.json").media, "media/push-up.webp");
-  assert.equal(read("exercises/knee-push-up.json").media, "media/knee-push-up.gif");
+  assert.deepEqual(read("exercises/push-up.json").media, both);
+  assert.deepEqual(read("exercises/knee-push-up.json").media, { gif: "media/knee-push-up.gif" });
   assert.deepEqual(readFileSync(join(out, "media/push-up.webp")), animatedWebp);
+  assert.equal(readFileSync(join(out, "media/push-up.gif"), "latin1"), "GIF89a.");
   assert.equal(readFileSync(join(out, "media/knee-push-up.gif"), "latin1"), "GIF89a....");
 });
 

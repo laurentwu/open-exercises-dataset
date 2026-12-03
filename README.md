@@ -19,7 +19,7 @@ The website serves ready-made JSON files:
 | `data/all.json` | Every exercise with its text in all languages |
 | `data/exercises/<id>.json` | One exercise with its text in all languages |
 | `data/taxonomy.json` | Every allowed value and its label in each language |
-| `media/<id>.gif` or `media/<id>.webp` | The GIF or WebP animation for one exercise |
+| `media/<id>.gif` and `media/<id>.webp` | The animation for one exercise as GIF and as WebP |
 
 Each dataset release on GitHub (tags starting with `v`) also attaches these files as a zip.
 
@@ -40,7 +40,10 @@ One exercise in `data/en.json`:
   "aliases": ["Bench Press"],
   "steps": ["..."],
   "tips": ["..."],
-  "media": "media/barbell-bench-press.gif"
+  "media": {
+    "gif": "media/barbell-bench-press.gif",
+    "webp": "media/barbell-bench-press.webp"
+  }
 }
 ```
 
@@ -48,6 +51,7 @@ One exercise in `data/en.json`:
 - `equipment` lists everything the exercise needs. An empty list means no equipment.
 - `metrics` says what to log for one set.
 - `regions` is derived from the primary muscles.
+- `media` maps each animation format to its file. It is `null` when the exercise has no animation.
 - `variantOf`, when present, points to the base exercise.
 - Labels for every value are in `data/taxonomy.json` under `labels.<language>`.
 
@@ -71,7 +75,7 @@ Language codes follow BCP 47. English (`en`) is the source language, and every o
 | `locales/<language>/exercises/<id>.json` | Name, aliases, steps and tips in one language |
 | `locales/<language>/taxonomy.json` | Labels for the taxonomy values |
 | `taxonomy.json` | Allowed values for every field |
-| `media/<id>.gif` or `media/<id>.webp` | GIF or WebP animations |
+| `media/<id>.gif` and `media/<id>.webp` | Animations as GIF and as WebP |
 | `schema/` | JSON Schema for the files above |
 | `docs/` | Writing guides for each language |
 | `site/` | The website |

@@ -18,7 +18,10 @@ export function buildData(root) {
   const { meta, taxonomy, texts } = data;
   const version = readJson(join(root, "package.json")).version;
   const ids = [...data.exercises.keys()].sort();
-  const mediaPaths = new Map(data.media.map((file) => [file.replace(/\.(gif|webp)$/, ""), `media/${file}`]));
+  const mediaPaths = new Map();
+  for (const [file, id, format] of data.media.map((file) => file.match(/^(.+)\.(gif|webp)$/)).filter(Boolean)) {
+    mediaPaths.set(id, { ...mediaPaths.get(id), [format]: `media/${file}` });
+  }
   const media = (id) => mediaPaths.get(id) ?? null;
   const byLanguage = {};
   for (const lang of meta.languages) {
@@ -43,7 +46,7 @@ export function buildData(root) {
       taxonomy: "data/taxonomy.json",
       languages: Object.fromEntries(meta.languages.map((lang) => [lang, `data/${lang}.json`])),
       exercise: "data/exercises/{id}.json",
-      media: "media/{id}.{ext}",
+      media: { gif: "media/{id}.gif", webp: "media/{id}.webp" },
     },
   };
   return { index, all, byLanguage, taxonomy: { ...taxonomy, labels: data.labels }, media: data.media };

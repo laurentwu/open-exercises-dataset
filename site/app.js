@@ -98,7 +98,7 @@ function matches(e, query, region, equipment, category) {
 
 function thumb(e, big = false) {
   if (!e.media) return h("div", { class: big ? "media placeholder big" : "media placeholder" }, big ? t("noAnimation") : e.name.slice(0, 1));
-  return h("img", { class: big ? "media big" : "media", src: e.media, alt: e.name, loading: "lazy", decoding: "async" });
+  return h("img", { class: big ? "media big" : "media", src: e.media.webp ?? e.media.gif, alt: e.name, loading: "lazy", decoding: "async" });
 }
 
 function renderGrid() {
