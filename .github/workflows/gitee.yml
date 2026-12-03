@@ -28,11 +28,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: |
+      - timeout-minutes: 15
+        run: |
           : "${GITEE_TOKEN:?GITEE_TOKEN is required}"
           git fetch --tags origin +refs/heads/main:refs/remotes/origin/main
           owner="${GITEE_REPO%%/*}"
-          git push --tags "https://${owner}:${GITEE_TOKEN}@gitee.com/${GITEE_REPO}.git" refs/remotes/origin/main:refs/heads/main
+          git push --progress --tags "https://${owner}:${GITEE_TOKEN}@gitee.com/${GITEE_REPO}.git" refs/remotes/origin/main:refs/heads/main
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           GIT_TERMINAL_PROMPT: "0"
