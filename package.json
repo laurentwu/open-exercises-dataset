@@ -14,7 +14,8 @@
     "build": "node tools/build.mjs dist",
     "test": "node --test tools/*.test.mjs",
     "check": "npm run validate && npm test",
-    "serve": "npm run build && node tools/serve.mjs dist"
+    "serve": "npm run build && node tools/serve.mjs dist",
+    "gitee": "sh tools/gitee.sh"
   },
   "engines": {
     "node": ">=24"

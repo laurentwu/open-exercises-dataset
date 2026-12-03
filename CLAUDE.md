@@ -15,6 +15,8 @@ npm run serve
 
 `check` validates the data and runs the tests. `build` writes dist/: JSON files, media and the static site that GitHub Pages serves. `serve` builds and previews it at http://localhost:4321/.
 
+`git push` sends to GitHub and Gitee. `npm run gitee` copies GitHub's main, tags and Releases to Gitee; run it after a GitHub Release is published. `npm run gitee -- --check` tests the Gitee token in `~/.config/gitee/token`.
+
 ## Layout
 
 - `exercises/<id>.json`: language-neutral facts.
