@@ -28,6 +28,7 @@ GitHub 上每个数据版本的 Release（标签以 `v` 开头）也会附上这
 - `id` 永远不变，也不会复用。不再使用的动作会保留，并标上 `deprecated` 和 `replacedBy`。
 - `equipment` 列出动作需要的全部器械，空列表表示不需要器械。
 - `metrics` 表示一组要记录什么。
+- `laterality` 说明记录的数值是不是按每侧算。`bilateral`（双侧）按整组算。`unilateral`（单侧，先做完一侧或一个方向再换）的次数、时长和距离都按每侧算。`alternating`（左右交替，每次换侧）的次数按每侧算，8 次就是一共 16 下；时长和距离按整组算。
 - `regions` 由主要肌群推出来。
 - `media` 按格式列出动画文件；没有动画的动作为 `null`。
 - `variantOf` 指向基础动作。

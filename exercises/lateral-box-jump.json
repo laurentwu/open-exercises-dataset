@@ -1,7 +1,7 @@
 {
   "id": "lateral-box-jump",
   "category": "plyometrics",
-  "laterality": "bilateral",
+  "laterality": "unilateral",
   "equipment": [
     "box"
   ],

@@ -3,7 +3,7 @@
   "category": "strength",
   "mechanic": "isolation",
   "pattern": "trunk-rotation",
-  "laterality": "alternating",
+  "laterality": "unilateral",
   "equipment": [
     "resistance-band"
   ],

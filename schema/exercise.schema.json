@@ -10,7 +10,7 @@
     "category": { "type": "string", "description": "One of taxonomy.categories." },
     "mechanic": { "type": "string", "description": "One of taxonomy.mechanics. Required for strength exercises." },
     "pattern": { "type": "string", "description": "One of taxonomy.patterns." },
-    "laterality": { "type": "string", "description": "One of taxonomy.laterality." },
+    "laterality": { "type": "string", "description": "One of taxonomy.laterality. It says whether the logged values are per side. bilateral: reps, duration and distance are for the whole set. unilateral: finish one side or direction, then switch; reps, duration and distance are per side. alternating: switch sides every rep; reps are per side, so 8 reps means 16 movements, while duration and distance are for the whole set." },
     "equipment": {
       "type": "array",
       "description": "Every piece of equipment the exercise needs, from taxonomy.equipment. Empty means no equipment.",
@@ -28,7 +28,7 @@
     },
     "metrics": {
       "type": "array",
-      "description": "What to log for one set, one of taxonomy.metricSets.",
+      "description": "What to log for one set, one of taxonomy.metricSets. laterality says whether the values are per side or for the whole set.",
       "items": { "type": "string" },
       "minItems": 1,
       "uniqueItems": true

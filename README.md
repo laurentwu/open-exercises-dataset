@@ -50,6 +50,7 @@ One exercise in `data/en.json`:
 - `id` never changes and is never reused. A retired exercise stays in the data with `deprecated` and `replacedBy`.
 - `equipment` lists everything the exercise needs. An empty list means no equipment.
 - `metrics` says what to log for one set.
+- `laterality` says whether the logged values are per side. `bilateral`: for the whole set. `unilateral` (one side or direction, then the other): reps, duration and distance are per side. `alternating` (switch sides every rep): reps are per side, so 8 reps means 16 movements; duration and distance are for the whole set.
 - `regions` is derived from the primary muscles.
 - `media` maps each animation format to its file. It is `null` when the exercise has no animation.
 - `variantOf`, when present, points to the base exercise.

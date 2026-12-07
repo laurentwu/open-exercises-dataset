@@ -2,7 +2,7 @@
   "id": "band-lateral-walk",
   "category": "strength",
   "mechanic": "isolation",
-  "laterality": "alternating",
+  "laterality": "unilateral",
   "equipment": [
     "resistance-band"
   ],

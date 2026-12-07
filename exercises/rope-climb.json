@@ -3,7 +3,7 @@
   "category": "strength",
   "mechanic": "compound",
   "pattern": "vertical-pull",
-  "laterality": "alternating",
+  "laterality": "bilateral",
   "equipment": [],
   "muscles": {
     "primary": [

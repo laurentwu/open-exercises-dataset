@@ -2,7 +2,7 @@
   "id": "kettlebell-plyometric-push-up",
   "category": "plyometrics",
   "pattern": "horizontal-push",
-  "laterality": "bilateral",
+  "laterality": "alternating",
   "equipment": [
     "kettlebell"
   ],
